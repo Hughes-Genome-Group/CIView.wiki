@@ -62,7 +62,8 @@ fp = new FilterPanel("div-a",{graphs:JSON.parse(graphs)});
 
 ```
 
-
+## Missing Data
+Each chart can cope with missing data - in the case of charts showing categorical data an extra category none will be added . For numerical charts, the items lacking a value in the specified field(s) will be excluded from the chart
 
 ## Chart Configs
 ### Attributes applicable to all charts
