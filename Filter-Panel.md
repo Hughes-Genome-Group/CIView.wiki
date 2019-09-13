@@ -1,16 +1,62 @@
+
+## Creating a Panel
+
 A filter panel is created with the `new FilterPanel(div,data,config)`
 
-* div
+* div - the id of div element or a jquery element
 * data is a list of objects containing key value pairs
 * config
     * menu_bar - if true a menubar is added with the buttons add graph and reset all
     * graphs - a list of graph/chart configs that will be added to the panel
 
-A graph can be added with addChart(config)
+## Adding a Graph
+
+A graph can be added with `addChart(config)`. The bare minimum needed for the config is:-
+
+* chart_type - bar_chart,row_chart,ring_chart or wgl_scatter_plot
+* param - the field (or fields for scatter plots) that the graph will display 
+
+This method will return the id of the chart, which can be supplied in the config otherwise a random one will be assigned
+
+The chart can be removed with `removeChart(id)` which returns true if the chart was successfully updated
+
+## Allowing Users to Add Graphs
+
+In the panel config menu_bar is true. Also the panel needs to know the columns(fields) available to the user. Use the `setColumns()` method giving a list of columns objects, each object describing the field e.g.
+```
+[
+    {field:"height",name:"Height",datatype:"double"},
+    {field:"type",name:"Type",datatype:"text"}
+]  
+```
+## Getting Information from the Panel ##
+Adding a listener will every time a filter is applied `addListener(func,id)`. The callback receives an object containing the id of the data item to the item itself and the the number of items. For example the following code will print the id of all remaining items when a filter is applied
+```
+addListener(function(items,length){
+     for (let id in items){
+         console.log(id);
+     }
+});
+```
+To get the currently applied filters use the `getFilters()` method which returns a list of filters objects with field, value and operand e.g
+```
+[
+    {field:"color",operand:"=",value:"["blue","red"]},
+    {field:"height",operand:"between",value:[1.1,1.6]
+]
+```
+To get the config of all graphs use `getGraphs()` which returns a list of all graph configs. This can be stored and used to re-create the panel at a later date e.g.
+```
+let graphs = JSON.stringify(fp.getGraphs());
+//store the variable
+fp = new FilterPanel("div-a",{graphs:JSON.parse(graphs)});
+
+```
 
 
-### Chart Configs
-#### Attributes applicable to all charts
+
+## Chart Configs
+### Attributes applicable to all charts
 * **chart_type** Either bar_chart,wgl_scatter_plot,ring_chart,row_chart -compulsory
 * **param** The field to be displayed in the chart. For scatter plots an array containing the x and y fields respectively
 * **id** The id of the chart - optional. If no id is supplied, a random id will be given and returned in the *addChart()* method
@@ -32,7 +78,7 @@ A graph can be added with addChart(config)
         log
         * log_scale - if true a log scale will be applied to the colour (only applicable to integer/double fields)
 
-#### Bar Graph (Histogram) - bar_chart
+### Bar Graph (Histogram) - bar_chart
 
 * **display_max** - A number which specifies the maximum value to display - all values greater than this will be aggregated in the final bar of the histogram - the default value is the greatest value in the data.
 
@@ -42,3 +88,18 @@ A graph can be added with addChart(config)
 
 * **max_y** The y axis normally expands or contracts to accommodate the data. If the max_y value is set the y axis is fixed at this value
 
+## Scatter Plot - wgl_scatter_plot
+
+* **radius** the radius of point
+* **aixis**
+    * x_label - the x axis label (default is the field name)
+    * y_label - the y axis label (default is the field name)
+    * x_log_scale - if true x scale will be log10 (default false)
+    * y_log_scale - if true y scale will be log10 (default false)
+
+When the plot is initially displayed (or when it is centred) the graph will contain all the points - however a default region can be specified using the min/max config parameters. If any are missing they default to the largest/smallest data point. The user can still zoom in/out but the default display will be specified by these parameters
+
+* **max_x** - the maximum x value to initially display
+* **max_y** - the maximum y value to initially display
+* **min_x** - the minimum x value to initially display
+* **min_y** - the minimum y value to initially display
