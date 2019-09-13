@@ -11,6 +11,15 @@ A filter panel is created with the `new FilterPanel(div,data,config)`
 
 ## Adding a Graph
 
+The types of charts available are:
+
+* **Scatter Plot** wgl_scatter_plot - used for numerical(double or integer) data, displaying points on x,y axis
+* **Bar Chart** bar_chart - more strictly speaking a histogram, for displaying numeric data, which is shown in a number of equal size bins (vertical bars)
+* **Ring Chart** ring_chart - a pie chart for showing categorical(text) data
+* **Row Chart**  row_char -a chart with horizontal rows each showing the number of data items in the category. The total of a numerical field can also be shown by using setting param2 in the config
+* **Time Chart** time_line_chart - shows the number of items in each time interval. As with the row chart, it can also show the sum of another field at each interval by setting param2
+    
+
 A graph can be added with `addChart(config)`. The bare minimum needed for the config is:-
 
 * chart_type - bar_chart,row_chart,ring_chart or wgl_scatter_plot
@@ -88,10 +97,10 @@ fp = new FilterPanel("div-a",{graphs:JSON.parse(graphs)});
 
 * **max_y** The y axis normally expands or contracts to accommodate the data. If the max_y value is set the y axis is fixed at this value
 
-## Scatter Plot - wgl_scatter_plot
+### Scatter Plot - wgl_scatter_plot
 
 * **radius** the radius of point
-* **aixis**
+* **axis**
     * x_label - the x axis label (default is the field name)
     * y_label - the y axis label (default is the field name)
     * x_log_scale - if true x scale will be log10 (default false)
@@ -103,3 +112,25 @@ When the plot is initially displayed (or when it is centred) the graph will cont
 * **max_y** - the maximum y value to initially display
 * **min_x** - the minimum x value to initially display
 * **min_y** - the minimum y value to initially display
+
+### Ring(Pie) Char - ring_chart
+
+* **cap** - Only the top x categories will be displayed in the chart,  remaining ones will be lumped into the 'other' segment. The default is 8
+
+### Row Chart - row_char
+
+* **cap** -  Only the top x categories will be displayed in the chart,  remaining ones will be lumped into the 'other' bar. The default is 8
+* **delimiter** If the field contains multiple values separated by a delimiter, then the delimiter needs to be specified (usually a comma or semicolon) . By default no splitting of the data is carried out so a,b would be displayed as literally a,b
+* **param2** Normally each bar shows the number of items - but if you want to the sum of another variable this should be specified  in this parameter
+
+### Time Chart - time_line_chart
+
+* **intervals** - the time intervals to display year,month,week or day - default is month
+* **max_y** - The y axis normally expands or contracts to accommodate the data. If the max_y value is set the y axis is fixed at this value
+* **param2** - Normally the number of items is shown at each time interval, but you can show the sum of another parameter using this parameter
+
+If you want to display only data within a certain period use display_max and display_min. Unlike with the histogram any data lying outside this region will be ignored. Any date format recognised by JavaScript's Date object can be used.
+
+* **display_max** - the maximum date to display (default -the most recent date in the data)
+* **display_min** - the minimum date to display (default- the oldest date in the data)
+
