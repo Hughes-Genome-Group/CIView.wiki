@@ -26,7 +26,7 @@ let it = new MLVImageTable("table-div,dv,{url_field:"image"});
 Creating an Image table linked to filter panel
 ```
 data={image:"some_url",field1:"value1,field2:"value2.....},...};
-let fp = new FilterPanel("filter-div");
+let fp = new FilterPanel("filter-div",data);
 let dv = new FilterPanelDataView(fp);
 let it = new MLVImageTable("table-div,dv,{url_field:"image"});
 ```
