@@ -94,7 +94,7 @@ Each chart can cope with missing data - in the case of charts showing categorica
 
 * **display_min** - A number which specifies the minimum value to display - all values smaller than this will be aggregated in the first bar of the histogram - the default value is the smallest value in the data.
 
-* **bin_size** The number of bars to display - default is 10
+* **bin_number** The number of bars to display - default is 10
 
 * **max_y** The y axis normally expands or contracts to accommodate the data. If the max_y value is set the y axis is fixed at this value
 
