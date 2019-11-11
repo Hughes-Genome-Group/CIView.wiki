@@ -5,10 +5,11 @@ A filter panel is created with the `new FilterPanel(div,data,config)`
 
 * div - the id of div element or a jquery element
 * data is a list of objects containing key value pairs
-* config
+* config (optional)
     * menu_bar - if true a menubar is added with the buttons add graph and reset all
-    * graphs - a list of graph/chart configs that will be added to the panel 
-    * columns - a list of column configs containing field,name and datatype see [Specify Columns](#Specifying-Columns) 
+    * graphs - a list of graph/chart configs that will be added to the panel - see [Adding a Graph](#Adding-a-Graph)
+    * columns - a list of column configs containing field,name and datatype see [Specify Columns](#Specifying-Columns). 
+      These columns will be available to the user to create and colour graphs by.
 
 ## Adding a Graph
 
@@ -17,11 +18,13 @@ The types of charts available are:
 * **Scatter Plot** wgl_scatter_plot - used for numerical(double or integer) data, displaying points on x,y axis
 * **Bar Chart** bar_chart - more strictly speaking a histogram, for displaying numeric data, which is shown in a number of equal size bins (vertical bars)
 * **Ring Chart** ring_chart - a pie chart for showing categorical(text) data
-* **Row Chart**  row_char -a chart with horizontal rows each showing the number of data items in the category. The total of a numerical field can also be shown by using setting param2 in the config
+* **Row Chart**  row_char -a chart with horizontal rows each showing the number of data items in the category. The total of a numerical field can also be shown , but a box plot is probably more relevant
+* **Box Plot** box_plot - shows the average and quartile ranges of the specified field for the specified categories
 * **Time Chart** time_line_chart - shows the number of items in each time interval. As with the row chart, it can also show the sum of another field at each interval by setting param2
+
     
 
-A graph can be added with `addChart(config)`. The bare minimum needed for the config is:-
+A graph can be added with `addChart(config)` or a list of configs can be passed in to when creating the filter panel (see (here)[Creating-a-Panel]. The bare minimum needed for each chart config is:-
 
 * chart_type - bar_chart,row_chart,ring_chart or wgl_scatter_plot
 * param - the field (or fields for scatter plots) that the graph will display 
@@ -32,13 +35,17 @@ The chart can be removed with `removeChart(id)` which returns true if the chart 
 
 ## Specifying Columns
 
-In the panel config menu_bar is true. Also the panel needs to know the columns(fields) available to the user. Use the `setColumns()` method giving a list of columns objects, each object describing the field e.g.
+Use the `setColumns()` method giving a list of columns objects, each object describing the field e.g.
 ```
 [
     {field:"height",name:"Height",datatype:"double"},
     {field:"type",name:"Type",datatype:"text"}
 ]  
 ```
+These are the columns that will be available to the user to add new graphs or colour existing ones.
+
+
+
 ## Getting Information from the Panel ##
 Adding a listener will every time a filter is applied `addListener(func,id)`. The callback receives an object containing the id of the data item to the item itself and the the number of items. For example the following code will print the id of all remaining items when a filter is applied
 ```
@@ -69,7 +76,7 @@ Each chart can cope with missing data - in the case of charts showing categorica
 ## Chart Configs
 ### Attributes applicable to all charts
 * **chart_type** Either bar_chart,wgl_scatter_plot,ring_chart,row_chart -compulsory
-* **param** The field to be displayed in the chart. For scatter plots an array containing the x and y fields respectively
+* **param** The field to be displayed in the chart. For some charts displaying multiple fields a list of fields is required
 * **id** The id of the chart - optional. If no id is supplied, a random id will be given and returned in the *addChart()* method
 * **title** The title of the chart - optional. If not supplied, the chart will be have the same title as the supplied param
 * **location** The filter panel is based on 12 columns and an unlimited amount of rows. Although The location specifies where to place the graph, some auto-arrangement will take place to achieve a compact layout.By default, any graph added will be placed in the top left hand corner with width of 4 and height of 3.
@@ -78,16 +85,16 @@ Each chart can cope with missing data - in the case of charts showing categorica
     * width - the width in columns of the graph
     * height - the height in rows of the graph
     
-* **color_by** Applicable to bar charts and scatter plots. An object with the following structure
+* **color_by** Applicable to Bar Charts, Scatter Plots and Time Charts. An object with the following structure
     * scheme - the name of the color scheme or a list of css colours. Optional - if missing a default scheme will be used
-    * column - describes the field with which to color the 
+    * column - describes the field with which to colour the graph
         * field -  the name of the field (the key in the data)
         * name - the label of the field
         * datatype - the datatype of field (text,integer,double or date)
-        * min_value - any item containing a value less then this value will be capped (only applicable to integer/double fields)
-        * max_value - any item containing a value greater then this value will be capped (only applicable to integer/double fields)
+        * min_value - any item containing a value less then this value will be capped (only applicable to integer/double fields-optional)
+        * max_value - any item containing a value greater then this value will be capped (only applicable to integer/double fields-optional)
         log
-        * log_scale - if true a log scale will be applied to the colour (only applicable to integer/double fields)
+        * log_scale - if true a log scale will be applied to the colour (only applicable to integer/double fields-optional)
 
 ### Bar Graph (Histogram) - bar_chart
 
@@ -101,6 +108,7 @@ Each chart can cope with missing data - in the case of charts showing categorica
 
 ### Scatter Plot - wgl_scatter_plot
 
+* **param** a list containing the x and y field
 * **radius** the radius of point
 * **axis**
     * x_label - the x axis label (default is the field name)
@@ -121,15 +129,15 @@ When the plot is initially displayed (or when it is centred) the graph will cont
 
 ### Row Chart - row_char
 
+* **param** Normally each bar shows the number of items and a single text field is used. But if you want to the sum of another variable, use a list containing  a text field and a numeric field respectively
 * **cap** -  Only the top x categories will be displayed in the chart,  remaining ones will be lumped into the 'other' bar. The default is 8
-* **delimiter** If the field contains multiple values separated by a delimiter, then the delimiter needs to be specified (usually a comma or semicolon) . By default no splitting of the data is carried out so a,b would be displayed as literally a,b
-* **param2** Normally each bar shows the number of items - but if you want to the sum of another variable this should be specified  in this parameter
+* **delimiter** If the field contains multiple values separated by a character, then this delimiter needs to be specified (usually a comma or semicolon) . By default no splitting of the data is carried out so a,b would be displayed as literally a,b
 
 ### Time Chart - time_line_chart
-
+* **param** - Normally the number of items is shown at each time interval, but you can show the sum of another parameter by giving a list specifying the time field and numeric field respectively
 * **intervals** - the time intervals to display year,month,week or day - default is month
 * **max_y** - The y axis normally expands or contracts to accommodate the data. If the max_y value is set the y axis is fixed at this value
-* **param2** - Normally the number of items is shown at each time interval, but you can show the sum of another parameter using this parameter
+
 
 If you want to display only data within a certain period use display_max and display_min. Unlike with the histogram any data lying outside this region will be ignored. Any date format recognised by JavaScript's Date object can be used.
 
