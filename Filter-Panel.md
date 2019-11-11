@@ -7,7 +7,8 @@ A filter panel is created with the `new FilterPanel(div,data,config)`
 * data is a list of objects containing key value pairs
 * config
     * menu_bar - if true a menubar is added with the buttons add graph and reset all
-    * graphs - a list of graph/chart configs that will be added to the panel
+    * graphs - a list of graph/chart configs that will be added to the panel 
+    * columns - a list of column configs containing field,name and datatype see [Specify Columns](#Specifying-Columns) 
 
 ## Adding a Graph
 
@@ -29,7 +30,7 @@ This method will return the id of the chart, which can be supplied in the config
 
 The chart can be removed with `removeChart(id)` which returns true if the chart was successfully updated
 
-## Allowing Users to Add Graphs
+## Specifying Columns
 
 In the panel config menu_bar is true. Also the panel needs to know the columns(fields) available to the user. Use the `setColumns()` method giving a list of columns objects, each object describing the field e.g.
 ```
