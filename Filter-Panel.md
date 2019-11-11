@@ -24,7 +24,7 @@ The types of charts available are:
 
     
 
-A graph can be added with `addChart(config)` or a list of configs can be passed in to when creating the filter panel (see  [here](Creating-a-Panel)). The bare minimum needed for each chart config is:-
+A graph can be added with `addChart(config)` or a list of configs can be passed in to when creating the filter panel (see  [here](#Creating-a-Panel)). The bare minimum needed for each chart config is:-
 
 * chart_type - bar_chart,row_chart,ring_chart or wgl_scatter_plot
 * param - the field (or fields for scatter plots) that the graph will display 
