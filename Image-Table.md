@@ -4,8 +4,7 @@ An Image Table can be created using `new ImageTable(div,data_view,config)`
 * **data_view** - the dataview containing the data
 * **config** can have the following
     * url_field - the field in the data that contains the url link to the image to be displayed for that data row
-    * url_base - if url_field is not specified then a url base should be give. This assumes images have the url
-    <url_base><id><suffix>. For example http://mysite/images/image. The default suffix is .png
+    * url_base - if url_field is not specified then a url base should be give. This assumes images have the url  base id suffix. For example the base http://mysite/images/image. would look for an image whose data id was 23 at http://mysite/images/image23.png.  The default suffix is .png, although this can be changed
     * image_suffix - if url base is specified this is used for the image suffix (default .png)
     * initial_image_width - sets the initial width of each image (default is the image's natural width)
     * show_info_box - if true when an image is clicked an information box will be shown showing the values of any fields (if
@@ -42,7 +41,7 @@ In order to show columns and provide choices for users to sort and filter, infor
 
 ## Sorting Data
 
-### Progamatically
+### Progmatically
 
 Data is sorted using the the dataview `data_view.sortData(sort_columns)`, with the sort_columns being a list of the columns objects (in order to be sorted) . E.g to sort a list of items by country and then height the following list would be used:- 
 ```
@@ -87,6 +86,13 @@ The table will automatically be updated
 ### Allowing the User to Filter
 
 Simply use the table's `showFilterDialog()` method.
+
+
+## Listeners
+
+
+
+
 
 
 
