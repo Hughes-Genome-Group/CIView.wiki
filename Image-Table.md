@@ -4,11 +4,12 @@ An Image Table can be created using `new ImageTable(div,data_view,config)`
 * **data_view** - the dataview containing the data
 * **config** can have the following
     * url_field - the field in the data that contains the url link to the image to be displayed for that data row
-    * url_base - if url_field is not specified then a url base should be give. This assumes images have the url  base id suffix. For example the base http://mysite/images/image. would look for an image whose data id was 23 at http://mysite/images/image23.png.  The default suffix is .png, although this can be changed
+    * url_base - if url_field is not specified then a url base should be given. This assumes that all images have the following location url_base~id~suffix. For example given a url_base  of http://mysite/images/image, the  table would look for an image whose data id was 23 at http://mysite/images/image23.png.  The default suffix is .png, although this can be changed
     * image_suffix - if url base is specified this is used for the image suffix (default .png)
-    * initial_image_width - sets the initial width of each image (default is the image's natural width)
-    * show_info_box - if true when an image is clicked an information box will be shown showing the values of any fields (if
-    any columns have been specified
+    * initial_image_width - sets the initial (preferred) width of each image (default is the image's natural width). The actual width of the image will be altered such images in each row take up all the width of the container.
+    * show_info_box - if true when an image is clicked an information box will be shown showing the values of any fields that have been  set - see [Setting the Fields](#Setting-the-Fields)
+    * margin - the margin of each image in the table (default 10px)
+    * background_color - the background color of the table - default is light gray
 
 
 ## DataView
@@ -29,7 +30,7 @@ let fp = new FilterPanel("filter-div",data);
 let dv = new FilterPanelDataView(fp);
 let it = new MLVImageTable("table-div,dv,{url_field:"image"});
 ```
-## Setting The Fields
+## Setting the Fields
 In order to show columns and provide choices for users to sort and filter, information about fields (columns) in the data set needs to given using the method `setColumns(columns)` where columns is a list of  column objects with the following format:-
 
 * field - the name of the field
@@ -89,6 +90,17 @@ Simply use the table's `showFilterDialog()` method.
 
 
 ## Listeners
+To add a listener use `addListener(type,func,id)` . The id is optional, if one is not supplied a random id will be generated and returned by the method. To remove a listener use `removeListener(id)`. The types of listeners are:
+
+
+**image_clicked,image_over and image_out**  - These listeners pass the original jquery event, the item (a dictionary of key value/fields) associated with the image and the image itself (as a jquery element)
+```
+filter_panel.addListener("image_clicked",function(e,item,img){
+        console.log(e.shiftKey);
+        console.log(item.name);
+        console.log(image.attr("src"))
+    },"my_click_handler");
+```
 
 
 
