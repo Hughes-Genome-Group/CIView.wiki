@@ -62,7 +62,7 @@ You also need to update the view and store the columns which were sorted (in ord
 im_table.show()
 im_table.sort_columns= sort_columns
 ```
-
+**N.B.** A convenience method is `im_table.sortTable(sort_cols)` which will do all of the above for you
 ### Allowing the User to Sort
 
 Simpy use the image table's `showSortDailog()` method.
