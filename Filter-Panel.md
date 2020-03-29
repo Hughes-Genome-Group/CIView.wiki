@@ -10,6 +10,8 @@ A filter panel is created with the `new FilterPanel(div,data,config)`
     * graphs - a list of graph/chart configs that will be added to the panel, see [Adding a Graph](#Adding-a-Graph)
     * columns - a list of column configs containing field,name and datatype, see [Specify Columns](#Specifying-Columns) 
       These columns will be available to the user to create and colour graphs by.
+    * show_info_box - if true, a box showing values for all specified columns will be shown when the user clicks on an 
+      image
 
 ## Adding a Graph
 
