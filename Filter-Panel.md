@@ -21,6 +21,7 @@ The types of charts available are:
 * **Row Chart**  row_char -a chart with horizontal rows each showing the number of data items in each category of a text field. The total of a numerical field can also be shown , but a box plot (showing average and ranges) is probably more relevant to display data this way.
 * **Box Plot** box_plot - shows the average and quartile ranges of the specified (numeric) field for the specified categories in a text field
 * **Time Chart** time_line_chart - shows the number of items in each time interval. As with the row chart, it can also show the sum of another (numerical) field at each interval.
+* **Bar Chart (Column Average)** average_bar_chart - shows the average value for each specified field. To ensure differing values can fit on the same scale, the average is scaled between the median +/- 1.5*IQR (the same as the whiskers on a boxplot).
 
     
 
@@ -106,6 +107,11 @@ Each chart can cope with missing data - in the case of charts showing categorica
 
 * **max_y** the y axis normally expands or contracts to accommodate the data. If the max_y value is set the y axis is fixed at this value
 
+### Bar Chart (Column Average) - average_bar_chart
+
+* **param** a list of fields of which the scaled average will be shown
+
+* **labels** The labels for each bar (in the same order as given in param)
 
 ### Scatter Plot - wgl_scatter_plot
 
