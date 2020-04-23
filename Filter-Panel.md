@@ -4,7 +4,7 @@
 A filter panel is created with the `new FilterPanel(div,data,config)`
 
 * div - the id of div element or a jquery element
-* data - is a list of objects containing key value pairs
+* data - is a list of objects containing key value pairs. It is a good idea for each object to have a key 'id' with a unique value. However if this is not the case, a random id will be assigned to the object.
 * config - an object containing various settings (optional)
     * menu_bar - if true, a menubar is added with the buttons add graph and reset all
     * graphs - a list of graph/chart configs that will be added to the panel, see [Adding a Graph](#Adding-a-Graph)
