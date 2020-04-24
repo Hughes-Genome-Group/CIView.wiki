@@ -123,6 +123,12 @@ Each chart can cope with missing data - in the case of charts showing categorica
     * x_log_scale  if true x scale will be log10 (default false)
     * y_log_scale  if true y scale will be log10 (default false)
 
+Note that log scales can cope with 0 and negative values. A negative value is just represented as the -log10 of the absolute value. Numbers between -1 and 1 are represented as 0, so this scale is no good if the majority of values are between these values 
+
+* **on_filter** How this graph shows filtered data, with a value of 'hide' filtered data points are hidden whereas 'opaque' will fade filtered data points. The default is hide
+
+* **brush** The brush available to the user to select data points, by default this is 'default' which is a re-sizeable/movable rectangle. 'poly' allows the user to draw a freehand shape around the selection
+
 When the plot is initially displayed (or when it is centred) the graph will contain all the points - however a default region can be specified using the min/max config parameters. If any are missing they default to the largest/smallest data point. The user can still zoom in/out but the default display will be specified by these parameters
 
 * **max_x**  the maximum x value to initially display
