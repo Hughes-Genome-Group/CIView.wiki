@@ -1,30 +1,31 @@
-Graphs based on dc charts are easy to add, must extend MLVChart, a very simple example which 
+To add a chart type you must create a class which extends MLVChart. The constructor needs to pass the ndx, div and config variables to the super constructor, where they will become attributes.
 
-constructor needs to pass the ndx, div and and config to the super constructor
-The  chart will have the following attributes
 * ndx- the crossfilter object
-* div (jquery element) - the div to put the chart
-* config
-* title_span holds the title
+* div (jquery element) - the div that houses the chart
+* config -  the config describing the chart
+
+Note that the config is copied so if you want to alter the config in the constrictor. use **this.config** instead of config. A string which identifies the chart type needs to be assigned to **type** variable.  The chart needs to be registered by adding an object to the static MLVChart member **chart_types** using the type as a key. At the bare minimum, this object needs to describe the name and class of the chart type. See below for a trivial example which just displays text in the chart:-
+
 ```
-class NewChart extends MLVChart{
-    constructor(ndx,div,config,columns){
+class TextBoxChart extends MLVChart{
+    constructor(ndx,div,config){
         super(ndx,div,config);
-        this.div.text(this.config.text);
-        
-        
-
+        this.type="simple_text_box";
+        this.div.text(this.config.text);   
     }
-
-
-
 }
-MLVChart.chart_types["new_chart"]={
-    "class":TextBoxChart
 
+//register the chart
+MLVChart.chart_types["simple_text_box"]={
+    "class":TextBoxChart,
+    "name":"Text Box"
 }
+
+//add it to a filter panel
+f_panel.addChart({type:"simple_text_box",text:"Some text......"});
 
 ```
 
-
+You will probably want the chart to display some data and update the data when a filter is supplied, to  to do this, you can use  ndx.allFiltered() which will return a list of all currently filtered items. The **_hide** method is called which is an object with id a keys and the items as objects.
+and length the number of filtered items. You can create a dimension with crossfilter. For example  
 
