@@ -16,8 +16,8 @@ CIView will run without a build in modern browsers but only through a local seve
 		<link rel="stylesheet" type="text/css" href="../css/ciview.css">
 	</head>
 	<body>
-		<div id ="fp1" style="display:inline-block;height:400px;width:49%;border:1px solid black;"></div>
-		<div id ="fp2" style="display:inline-block;height:400px;width:49%;border:1px solid black;"></div>
+		<div id ="fp1" style="height:400px;border:1px solid black;"></div>
+		
 
 		<script src="../src/vendor/jquery.min.js"></script>
 		<script src="../src/vendor/jquery-ui.min.js"></script>
