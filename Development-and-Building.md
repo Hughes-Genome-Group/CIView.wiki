@@ -33,13 +33,13 @@ CIView will run without a build in modern browsers but only through a local seve
 ```
 
 ## Building
-For production, all CSS and JS files are compresses and concatenated using webpack.
+For production, all CSS and JS files are compressed and concatenated using webpack.
 ```
 webpack --config ciview_config.js
 ```
-The ciview_config.js is found in the root folder. The *babel-loader* rule can be omitted if you don't want CIView to run on older browsers and the publicPath under the *file-loader* rule can be altered if you want the images loaded from a different folder. For example you may want to specify an absolute location, then you can have CIView on different pages refencing the same folder. In this case on your server, just place the images folder from the output of the build in whatever location you specified in publicPath.
+The ciview_config.js is found in the root folder. The *babel-loader* rule can be omitted if you don't want CIView to run on older browsers and the publicPath under the *file-loader* rule can be altered if you want the images loaded from a different folder. For example you may want to specify an absolute location, then you can have CIView on different pages refencing the same folder. In this case, just place the images folder from the output of the build in whatever location on your server that you specified in publicPath.
 
 The index file (src/indexes/ciview.js) simply imports modules and attaches them to the window object. If you don't want to pollute the global environment, you can write your code in the index file instead.
 
-If you already have jquery or fontawesome on your page, you can omit these from the build by removing the plugins option from  ciview_config.js and removing the fontawesome import from the index file (src/indexes/ciview.js)
+If you already have jquery or fontawesome on your page, you can omit these from the build by removing the plugins option from  ciview_config.js and removing the fontawesome import from the index file (src/indexes/ciview.js) respectively.
 
