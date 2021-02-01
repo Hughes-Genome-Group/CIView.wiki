@@ -41,3 +41,5 @@ The ciview_config.js is found in the root folder. The *babel-loader* rule can be
 
 The index file (src/indexes/ciview.js) simply imports modules and attaches them to the window object. If you don't want to pollute the global environment, you can write your code in the index file instead.
 
+If you already have jquery or fontawesome on your page, you can omit these from the build by removing the plugins option from  ciview_config.js and removing the fontawesome import from the index file (src/indexes/ciview.js)
+
