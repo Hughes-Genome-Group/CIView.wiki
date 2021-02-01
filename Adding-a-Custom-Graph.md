@@ -1,4 +1,4 @@
-To add a chart type you must create a class which extends MLVChart. 
+To add a chart type you must create a class which extends MLVChart. For a full working example see (example3)[https://martinsergeant.github.io/ciview/examples/example3.html]
 
 ## Initialising the Chart
 
@@ -8,7 +8,7 @@ The constructor needs to pass the ndx, div and config variables to the super con
 * div (jquery element) - the div that houses the chart
 * config -  the config object describing the chart
 
-Note that the config is copied so if you want to alter the config in the constructor. use *this.config* instead of config. A string which identifies the chart type needs to be assigned to *type* variable. This is the tag that will be used in the config when adding the chart to the Filter Panel  The chart needs to be registered by adding an object to the static MLVChart member *chart_types* using the type as a key. At the bare minimum, this object needs to describe the name and class of the chart type. See below for a trivial example which just displays text in the chart:-
+Note that the config is copied so if you want to alter the config in the constructor. use *this.config* instead of config. A string which identifies the chart type needs to be assigned to *type* variable. This is the tag that will be used in the config when adding the chart to the Filter Panel  The chart needs to be registered by adding an object to the static MLVChart member *chart_types* using the type as a key. At the bare minimum, this object needs to describe the name and class of the chart type. See [example2](https://martinsergeant.github.io/ciview/examples/example2.html) and below for a trivial example which just displays text in the chart:-
 
 ```
 class TextBoxChart extends MLVChart{
