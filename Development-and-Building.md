@@ -24,7 +24,7 @@ CIView will run without a build in modern browsers but only through a local seve
 		<script src="../src/vendor/jquery-ui-fixes.js"></script>
         
 		<script type="module">
-		    //import any modules here (raltive location)
+		    //import any modules here (relative location)
 		    import {FilterPanel} from "../src/graphs.js"
 		    //code here
 		</script>
@@ -37,7 +37,7 @@ For production, all CSS and JS files are compressed and concatenated using webpa
 ```
 webpack --config ciview_config.js
 ```
-The ciview_config.js is found in the root folder. The *babel-loader* rule can be omitted if you don't want CIView to run on older browsers and the publicPath under the *file-loader* rule can be altered if you want the images loaded from a different folder. For example you may want to specify an absolute location, then you can have CIView on different pages refencing the same folder. In this case, just place the images folder from the output of the build in whatever location on your server that you specified in publicPath.
+The ciview_config.js is found in the root folder. The *babel-loader* rule can be omitted if you don't want CIView to run on older browsers and the *publicPath* under the *file-loader* rule can be altered if you want the images loaded from a different folder. For example you may want to specify an absolute location, then you can have CIView on different pages referencing the same folder. In this case, just place the images folder from the output of the build in whatever location on your server that you specified in *publicPath*.
 
 The index file (src/indexes/ciview.js) simply imports modules and attaches them to the window object. If you don't want to pollute the global environment, you can write your code in the index file instead.
 
